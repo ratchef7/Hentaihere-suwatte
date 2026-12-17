@@ -1,4 +1,3 @@
-"use webkit";
 "use httpclient";
 
 import {
