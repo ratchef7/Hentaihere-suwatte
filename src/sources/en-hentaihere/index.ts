@@ -1,7 +1,6 @@
-"use httpclient";
-
 import {
   ContentRating,
+  NetworkClientBuilder,
   ContentStatus,
   ContentType,
   ReadingMode,
@@ -25,23 +24,19 @@ export default class HentaiHere {
     id: "en.hentaihere.com",
     name: "HentaiHere",
     version: 4.0,
-    minSupportedAppVersion: "7.2.1",
     website: BASE,
     languages: ["en"],
     rating: ContentRating.MATURE,
   };
 
-  private client = new HttpClient({
-    baseUrl: BASE,
-    headers: {
-      "User-Agent": USER_AGENT,
-      "Accept-Language": "en-US,en;q=0.9",
-      "Referer": BASE + "/",
-    },
-    rateLimit: { permits: 2, period: 1 },
-    timeout: 20000,
-    retries: 1,
-  });
+  private client = new NetworkClientBuilder()
+    .setRateLimit(2, 1)
+    .setTimeout(20000)
+    .setMaxRetries(1)
+    .addHeader("User-Agent", USER_AGENT)
+    .addHeader("Accept-Language", "en-US,en;q=0.9")
+    .addHeader("Referer", BASE + "/")
+    .build();
 
   getConfiguration() {
     return {
@@ -94,8 +89,10 @@ export default class HentaiHere {
 
   private async getHtml(url: string): Promise<string> {
     const response = await this.client.get(url);
-    if (!response.ok) throw new Error("HentaiHere returned HTTP " + response.status);
-    const html = await response.text();
+    if (response.status < 200 || response.status >= 300) {
+      throw new Error("HentaiHere returned HTTP " + response.status);
+    }
+    const html = response.data;
     this.assertAdultGateHandled(html);
     return html;
   }
