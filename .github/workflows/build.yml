@@ -1,9 +1,12 @@
-name: Build Suwatte source
+name: Build and publish Suwatte source list
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -18,3 +21,9 @@ jobs:
         with:
           name: hentaihere-suwatte-dist
           path: dist/
+      - name: Publish catalog to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          publish_branch: gh-pages
