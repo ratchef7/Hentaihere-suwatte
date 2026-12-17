@@ -1,4 +1,3 @@
-"use httpclient";
 var __defProp = Object.defineProperty;
 var __defProps = Object.defineProperties;
 var __getOwnPropDescs = Object.getOwnPropertyDescriptors;
@@ -826,7 +825,6 @@ var SourcePackage = (() => {
   var require_en_hentaihere = __commonJS({
     "__temp__/sources/en-hentaihere/index.js"(exports) {
       "use strict";
-      "use httpclient";
       init_Buffer();
       init_process();
       var __awaiter = exports && exports.__awaiter || function(thisArg, _arguments, P, generator) {
@@ -862,17 +860,7 @@ var SourcePackage = (() => {
       var USER_AGENT = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1";
       var HentaiHere = class {
         constructor() {
-          this.client = new HttpClient({
-            baseUrl: BASE,
-            headers: {
-              "User-Agent": USER_AGENT,
-              "Accept-Language": "en-US,en;q=0.9",
-              "Referer": BASE + "/"
-            },
-            rateLimit: { permits: 2, period: 1 },
-            timeout: 2e4,
-            retries: 1
-          });
+          this.client = new types_1.NetworkClientBuilder().setRateLimit(2, 1).setTimeout(2e4).setMaxRetries(1).addHeader("User-Agent", USER_AGENT).addHeader("Accept-Language", "en-US,en;q=0.9").addHeader("Referer", BASE + "/").build();
         }
         getConfiguration() {
           return {
@@ -907,9 +895,10 @@ var SourcePackage = (() => {
         getHtml(url) {
           return __awaiter(this, void 0, void 0, function* () {
             const response = yield this.client.get(url);
-            if (!response.ok)
+            if (response.status < 200 || response.status >= 300) {
               throw new Error("HentaiHere returned HTTP " + response.status);
-            const html = yield response.text();
+            }
+            const html = response.data;
             this.assertAdultGateHandled(html);
             return html;
           });
@@ -1122,7 +1111,6 @@ var SourcePackage = (() => {
         id: "en.hentaihere.com",
         name: "HentaiHere",
         version: 4,
-        minSupportedAppVersion: "7.2.1",
         website: BASE,
         languages: ["en"],
         rating: types_1.ContentRating.MATURE
@@ -1137,7 +1125,7 @@ var SourcePackage = (() => {
       var runtime = require_runtime();
       var sourceModule = require_en_hentaihere();
       var cls = runtime.resolveDefaultExport(sourceModule);
-      exports.SourceMetadata = { "id": "en.hentaihere.com", "name": "HentaiHere", "version": 4, "minSupportedAppVersion": "7.2.1", "website": "https://hentaihere.com", "languages": ["en"], "rating": 2 };
+      exports.SourceMetadata = { "id": "en.hentaihere.com", "name": "HentaiHere", "version": 4, "website": "https://hentaihere.com", "languages": ["en"], "rating": 2 };
       exports.SourceConfiguration = null;
       exports.bootstrap = function bootstrap() {
         var args = null;
