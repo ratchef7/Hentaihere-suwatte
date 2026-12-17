@@ -16,7 +16,7 @@ Unofficial English-language HentaiHere source plugin for Suwatte.
 
 ## Build
 
-Requires Node.js 22 or newer.
+Requires Node.js 22 or newer. The source is compiled to ES2015 syntax for broader JavaScriptCore compatibility.
 
 ```sh
 npm install
