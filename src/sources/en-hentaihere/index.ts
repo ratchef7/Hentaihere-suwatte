@@ -24,7 +24,7 @@ export default class HentaiHere {
   static info = {
     id: "en.hentaihere.com",
     name: "HentaiHere",
-    version: 2.0,
+    version: 3.0,
     website: BASE,
     languages: ["en"],
     rating: ContentRating.MATURE,
