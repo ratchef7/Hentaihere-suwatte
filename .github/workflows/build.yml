@@ -1,5 +1,9 @@
 name: Build and publish Suwatte source list
 
+concurrency:
+  group: publish-suwatte-source
+  cancel-in-progress: true
+
 on:
   push:
     branches: [main]
