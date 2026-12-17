@@ -933,8 +933,7 @@ var SourcePackage = (() => {
         getConfiguration() {
           return {
             urlHosts: ["hentaihere.com", "hentai.direct"],
-            imageReferer: BASE + "/",
-            useClientForImageRequests: true
+            imageReferer: BASE + "/"
           };
         }
         absolute(url) {
@@ -1178,7 +1177,7 @@ var SourcePackage = (() => {
       HentaiHere.info = {
         id: "en.hentaihere.com",
         name: "HentaiHere",
-        version: 1,
+        version: 2,
         website: BASE,
         languages: ["en"],
         rating: types_1.ContentRating.MATURE
@@ -1195,7 +1194,7 @@ var SourcePackage = (() => {
       var runtime = require_runtime();
       var sourceModule = require_en_hentaihere();
       var cls = runtime.resolveDefaultExport(sourceModule);
-      exports.SourceMetadata = { "id": "en.hentaihere.com", "name": "HentaiHere", "version": 1, "website": "https://hentaihere.com", "languages": ["en"], "rating": 2 };
+      exports.SourceMetadata = { "id": "en.hentaihere.com", "name": "HentaiHere", "version": 2, "website": "https://hentaihere.com", "languages": ["en"], "rating": 2 };
       exports.SourceConfiguration = null;
       exports.bootstrap = function bootstrap() {
         var args = null;
