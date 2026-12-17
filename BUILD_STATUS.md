@@ -1,0 +1,1 @@
+The initial source project has been added. The GitHub Actions workflow will build the installable Suwatte source bundle on the next push. This project has not yet been verified in the Suwatte app.
