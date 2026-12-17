@@ -4,6 +4,6 @@
   "private": true,
   "description": "Unofficial English HentaiHere source for Suwatte",
   "scripts": { "build": "suwatte build", "serve": "suwatte serve" },
-  "devDependencies": { "@suwatte/toolchain": "^1.3.0", "typescript": "^5.5.4" },
+  "devDependencies": { "@suwatte/toolchain": "^5.1.0", "typescript": "^5.5.4" },
   "engines": { "node": ">=22" }
 }
