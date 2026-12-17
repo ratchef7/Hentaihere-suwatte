@@ -17,6 +17,7 @@ jobs:
       - run: node --version
       - run: npm install
       - run: npx suwatte build
+      - run: node scripts/compat.js
       - uses: actions/upload-artifact@v4
         with:
           name: hentaihere-suwatte-dist
