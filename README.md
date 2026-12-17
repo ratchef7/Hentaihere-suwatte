@@ -16,7 +16,7 @@ Unofficial English-language HentaiHere source plugin for Suwatte.
 
 ## Build
 
-Requires Node.js 22 or newer. The generated bundle is transpiled for iOS 13 JavaScriptCore compatibility.
+Requires Node.js 22 or newer. The generated bundle is transpiled for iOS 10.3 JavaScriptCore compatibility.
 
 ```sh
 npm install
