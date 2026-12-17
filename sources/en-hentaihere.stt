@@ -1,17 +1,36 @@
 "use httpclient";
+var __defProp = Object.defineProperty;
+var __defProps = Object.defineProperties;
+var __getOwnPropDescs = Object.getOwnPropertyDescriptors;
+var __getOwnPropSymbols = Object.getOwnPropertySymbols;
+var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __propIsEnum = Object.prototype.propertyIsEnumerable;
+var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __spreadValues = (a, b) => {
+  for (var prop in b || (b = {}))
+    if (__hasOwnProp.call(b, prop))
+      __defNormalProp(a, prop, b[prop]);
+  if (__getOwnPropSymbols)
+    for (var prop of __getOwnPropSymbols(b)) {
+      if (__propIsEnum.call(b, prop))
+        __defNormalProp(a, prop, b[prop]);
+    }
+  return a;
+};
+var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
 var global = globalThis;
 "use strict";
 var SourcePackage = (() => {
-  var __defProp = Object.defineProperty;
+  var __defProp2 = Object.defineProperty;
   var __getOwnPropNames = Object.getOwnPropertyNames;
-  var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+  var __defNormalProp2 = (obj, key, value) => key in obj ? __defProp2(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
   var __esm = (fn, res) => function __init() {
     return fn && (res = (0, fn[__getOwnPropNames(fn)[0]])(fn = 0)), res;
   };
   var __commonJS = (cb, mod) => function __require() {
     return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
   };
-  var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
+  var __publicField = (obj, key, value) => __defNormalProp2(obj, typeof key !== "symbol" ? key + "" : key, value);
   var init_process = __esm({
     "node_modules/esbuild-plugins-node-modules-polyfill/globals/process.js"() {
     }
@@ -61,12 +80,11 @@ var SourcePackage = (() => {
       exports.readSourceVariants = readSourceVariants;
       var buildVariantMetadata = (info, variant) => {
         var _a, _b, _c;
-        return {
-          ...info,
+        return __spreadProps(__spreadValues({}, info), {
           id: (_a = variant.id) != null ? _a : info.id,
           name: (_b = variant.name) != null ? _b : info.name,
           languages: (_c = variant.languages) != null ? _c : info.languages
-        };
+        });
       };
       exports.buildVariantMetadata = buildVariantMetadata;
       var instantiateSource = (cls, variant) => {
@@ -637,7 +655,7 @@ var SourcePackage = (() => {
       }
       function UISlider(props) {
         return {
-          stepper: { props: { ...props, style: "slider" } }
+          stepper: { props: __spreadProps(__spreadValues({}, props), { style: "slider" }) }
         };
       }
       function UITextField(props) {
@@ -753,7 +771,7 @@ var SourcePackage = (() => {
             return false;
           const info = await Application.getAppInfo();
           return Array.isArray(info == null ? void 0 : info.features) && info.features.includes(feature);
-        } catch {
+        } catch (e) {
           return false;
         }
       }
@@ -1103,7 +1121,7 @@ var SourcePackage = (() => {
       HentaiHere.info = {
         id: "en.hentaihere.com",
         name: "HentaiHere",
-        version: 2,
+        version: 3,
         website: BASE,
         languages: ["en"],
         rating: types_1.ContentRating.MATURE
@@ -1118,7 +1136,7 @@ var SourcePackage = (() => {
       var runtime = require_runtime();
       var sourceModule = require_en_hentaihere();
       var cls = runtime.resolveDefaultExport(sourceModule);
-      exports.SourceMetadata = { "id": "en.hentaihere.com", "name": "HentaiHere", "version": 2, "website": "https://hentaihere.com", "languages": ["en"], "rating": 2 };
+      exports.SourceMetadata = { "id": "en.hentaihere.com", "name": "HentaiHere", "version": 3, "website": "https://hentaihere.com", "languages": ["en"], "rating": 2 };
       exports.SourceConfiguration = null;
       exports.bootstrap = function bootstrap() {
         var args = null;
