@@ -1,3 +1,4 @@
+"use webkit";
 "use httpclient";
 
 import {
@@ -24,7 +25,7 @@ export default class HentaiHere {
   static info = {
     id: "en.hentaihere.com",
     name: "HentaiHere",
-    version: 1.0,
+    version: 2.0,
     website: BASE,
     languages: ["en"],
     rating: ContentRating.MATURE,
@@ -46,7 +47,6 @@ export default class HentaiHere {
     return {
       urlHosts: ["hentaihere.com", "hentai.direct"],
       imageReferer: BASE + "/",
-      useClientForImageRequests: true,
     };
   }
 
